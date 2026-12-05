@@ -1251,7 +1251,15 @@
       // how far the timeline can run before this source reaches its end
       d = Math.max(d, (t.el.duration - offsetOf(t)) / scaleOf(t));
     });
-    if (traj) d = Math.max(d, traj.duration - (Number(offPath.value) || 0));
+    /* Each trajectory log ends when the wheelchair reaches its goal, so the
+       timeline stops there (plus a short hold) instead of running on to the
+       end of the longest video. A project can set "endTime" (timeline
+       seconds) in config.json to override this. */
+    if (PROJECT && isFinite(PROJECT.endTime)) return PROJECT.endTime;
+    if (traj) {
+      const hold = isFinite(CFG.sync.goalHoldSeconds) ? CFG.sync.goalHoldSeconds : 1;
+      return Math.max(0, traj.duration - (Number(offPath.value) || 0) + hold);
+    }
     return d;
   }
 
