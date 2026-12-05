@@ -579,9 +579,9 @@
 
       <p><b>Global Path (PF only)</b>: No pedestrians and no local replanning, showing the baseline route.</p>
 
-      <p><b>MoCap Localization</b>: Experiments take place inside an OptiTrack motion-capture cage, where reflective markers give ground-truth pose for both the wheelchair and the pedestrians.</p>
+      <p><b>MoCap Localization</b>: Experiments take place inside the OptiTrack MoCap area, where the system tracks reflective markers to measure ground-truth poses of the wheelchair and pedestrians.</p>
 
-      <p><b>LiDAR Localization</b>: Experiments take place outside the cage. The wheelchair localizes from its onboard LiDAR, with LIO-SAM supplying odometry, and pedestrians are tracked by RGB-D cameras.</p>
+      <p><b>LiDAR Localization</b>: Experiments take place outside the MoCap area. FAST-LIO2 SLAM estimates the wheelchair&rsquo;s position using onboard LiDAR data, while RGB-D cameras track the pedestrians.</p>
     </div>
 
     <div hidden>
