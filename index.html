@@ -70,6 +70,15 @@
   .affil a { color: #2f4bd0; text-decoration: none; }
   .affil a:hover { text-decoration: underline; }
   header sup { font-size: 0.7em; }
+  .paper-links { margin: 0.9rem 0 0.3rem; display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
+  .paper-links a {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    padding: 0.45rem 1rem; border-radius: 999px;
+    background: var(--text); color: #fff; text-decoration: none;
+    font-size: 0.92rem; font-weight: 500;
+  }
+  .paper-links a:hover { background: var(--accent); }
+  .paper-links svg { width: 1.05em; height: 1.05em; fill: currentColor; }
 
   .abstract {
     margin-bottom: 1.9rem;
@@ -457,6 +466,13 @@
       <a href="mailto:t.padir@northeastern.edu">t.padir@northeastern.edu</a>
     </p>
 
+    <p class="paper-links">
+      <a href="https://github.com/RIVeR-Lab/wheelchair-hybrid-pathplanning" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        Code
+      </a>
+    </p>
+
     <span id="pageTitle" hidden></span><span id="pageSubtitle" hidden></span>
   </header>
 
@@ -464,24 +480,21 @@
     <h2>Abstract</h2>
     <p>Autonomous powered wheelchairs (PWs) operating in human-centered environments
     must combine efficient multi-destination path planning with continuous collision
-    avoidance strategies in the presence of static and dynamic obstacles. This paper
+    avoidance strategies in the presence of static and dynamic obstacles. This study
     presents a hybrid framework integrating Traveling Salesman Problem (TSP)-based
-    global task ordering, Potential-Field (PF) guidance, and local Rapidly-Exploring
-    Random Tree (RRT) and A* planners. PF guidance transfers global path information
-    to the local planning layer and helps the robot remain aligned with the global
-    path during obstacle avoidance. The simulation model uses an elliptical wheelchair
-    representation to account for the platform dimensions during collision avoidance.
-    The local planning layer is enhanced through an extended-neighborhood,
-    direction-aware A* formulation or an RRT planner with weighted environment-aware
-    sampling and a two-step extension strategy. The TSP–PF–RRT and TSP–PF–A* methods
-    are evaluated in normal, crowded, and extra-crowded environments using both
-    point-based and elliptical robot models. The framework is implemented on a
-    physical PW and evaluated using motion-capture (MoCap) for ground-truth
-    measurements and onboard LiDAR and RGB-D sensing without external MoCap support.
-    A representative real-world accessibility scenario is additionally investigated in
-    simulation and hardware. Results show that incorporating the wheelchair geometry
-    changes the observed collision behavior, yielding comparable collision avoidance
-    performance between the two hybrid planners under the elliptical model.</p>
+    global task ordering, Potential-Field (PF) guidance, and local Rapidly-exploring
+    Random Tree (RRT) and A-star (A*) planners. PF guidance transfers global path
+    information to local planners, helping the robot stay aligned with the global path
+    during obstacle avoidance. Local planning is enhanced with direction-aware,
+    extended-neighborhood A* or RRT using environment-aware sampling and two-step
+    extension. The TSP&ndash;PF&ndash;RRT and TSP&ndash;PF&ndash;A* methods are evaluated
+    in normal, crowded, and extra-crowded simulation environments using point-based and
+    elliptical robot models. The elliptical model accounts for platform dimensions during
+    collision avoidance phase. Hardware tests on the physical PW use motion capture
+    (MoCap) for ground-truth measurements, while outside-MoCap experiments rely on
+    onboard LiDAR and RGB-D sensing. Results show that incorporating the wheelchair
+    geometry changes the observed collision behavior, yielding comparable collision
+    avoidance performance between the two hybrid planners under the elliptical model.</p>
   </section>
 
   <h2 class="section-title">Wheelchair Setup</h2>
