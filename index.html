@@ -1272,6 +1272,30 @@
     });
   }
 
+  /* While playing, keep each source on the shared clock without seeking for
+     small drift: a seek empties the decoder and makes the video buffer again,
+     which used to pause everything and trigger yet another seek. Small drift
+     is absorbed by nudging the playback rate; only a large jump seeks. */
+  const SEEK_DRIFT = 1.0;     // seconds of drift before a hard seek
+  function correctDrift() {
+    tracks.forEach(t => {
+      if (t.el.readyState < 1 || !isFinite(t.el.duration) || t.el.seeking) return;
+      const want = Math.min(Math.max(0, trackTime(t)), t.el.duration);
+      const drift = t.el.currentTime - want;            // + means ahead
+      const base = scaleOf(t);
+      if (Math.abs(drift) > SEEK_DRIFT) {
+        t.el.currentTime = want;
+        t.el.playbackRate = base;
+      } else {
+        const nudge = Math.max(-0.1, Math.min(0.1, drift * 0.5));
+        const rate = base * (1 - nudge);
+        if (Math.abs(t.el.playbackRate - rate) > 0.005) t.el.playbackRate = rate;
+      }
+      if (want >= t.el.duration - 0.05) { if (!t.el.paused) t.el.pause(); }
+      else if (t.el.paused && t.el.readyState >= 1) t.el.play().catch(() => {});
+    });
+  }
+
   function anyLoaded() {
     return tracks.some(t => t.el.readyState >= 1);
   }
@@ -1360,7 +1384,6 @@
         // Everyone has data again: realign and restart together.
         holding = false;
         bufOut.textContent = '';
-        seekAll(true);
         clockM0 = master;
         clockT0 = performance.now();
         tracks.forEach(t => { if (t.el.readyState >= 1) t.el.play().catch(() => {}); });
@@ -1368,7 +1391,7 @@
         master = clockM0 + (performance.now() - clockT0) / 1000;
         const D = totalDuration();
         if (D && master >= D) { master = D; pauseAll(); }
-        seekAll(false);
+        else correctDrift();
       }
     }
 
