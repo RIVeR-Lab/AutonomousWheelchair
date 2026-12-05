@@ -114,6 +114,15 @@
 
   section { margin-bottom: 1.75rem; }
 
+  .prose p { margin: 0 0 0.8rem; font-size: 1rem; line-height: 1.6; text-align: justify; }
+  .prose p:last-child { margin-bottom: 0; }
+  a.cite { color: var(--accent); text-decoration: none; }
+  a.cite:hover { text-decoration: underline; }
+  .refs { list-style: none; margin: 0.6rem 0 0; padding: 0; font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+  .refs li { margin: 0 0 0.3rem; padding-left: 2em; text-indent: -2em; }
+  .refs a { color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
+  .refs a:hover { text-decoration: underline; }
+
   /* ---------- stage ---------- */
   .stage {
     position: relative;
@@ -179,6 +188,8 @@
     text-shadow: 0 1px 3px rgba(0,0,0,0.9);
   }
   .stage.hide-pip .vlabel-pip { display: none; }
+  .vlabel-pip { white-space: normal; line-height: 1.2; padding-right: 6px; }
+  @media (max-width: 600px) { .vlabel { font-size: 0.7rem; letter-spacing: 0.02em; } }
 
   .sidecol {
     position: absolute; top: 0; left: 0; height: 100%;
@@ -507,25 +518,59 @@
     schematic).</figcaption>
   </figure>
 
+  <h2 class="section-title">Relation to Prior Work</h2>
+
+  <section class="prose">
+    <p>In our previous work <a class="cite" href="https://arxiv.org/abs/2610.42049" target="_blank" rel="noopener">[1]</a>,
+    we introduced a hybrid multi-goal navigation framework integrating TSP-based global planning,
+    PF guidance, and heuristic local planners (HLPs), resulting in two hybrid approaches:
+    TSP&ndash;PF&ndash;RRT and TSP&ndash;PF&ndash;A*. To the best of our knowledge, this was the
+    first study to use dedicated PF guidance forces to transfer information directly from a global
+    multi-goal path to the local planners. In the present study, we extend this framework by
+    introducing a higher-fidelity simulation with elliptical wheelchair geometry, enhanced local
+    planners, and extensive real-world experimental validation on a PW.</p>
+    <ol class="refs">
+      <li>[1] A Hybrid Path Planning Framework for Assistive Wheelchair Navigation in Dynamic
+      Pedestrian Environments. <a href="https://arxiv.org/abs/2610.42049" target="_blank" rel="noopener">arXiv:2610.42049</a></li>
+    </ol>
+  </section>
+
   <h2 class="section-title">Wheelchair Setup</h2>
 
   <figure class="fig">
     <img src="Wheelchair_Annotated.jpg" alt="The powered wheelchair from two angles, with the Livox Mid-360 LiDAR, OptiTrack markers and two Orbbec Gemini 336L RGB-D cameras labelled.">
-    <figcaption>The instrumented powered wheelchair. A Livox Mid-360 LiDAR supplies the scans
-    used for localization outside the cage, two Orbbec Gemini 336L RGB-D cameras face forward
-    for pedestrian tracking, and OptiTrack markers give ground-truth pose inside it.</figcaption>
+    <figcaption><b>Sensor placement on the wheelchair.</b> Outside the MoCap area, two
+    front-mounted Orbbec Gemini 336L RGB-D cameras
+    <a class="cite" href="https://www.orbbec.com/products/stereo-vision-camera/gemini-336l" target="_blank" rel="noopener">[2]</a>
+    are used for pedestrian tracking, and a rear-mounted Livox Mid-360 LiDAR
+    <a class="cite" href="https://www.livoxtech.com/mid-360" target="_blank" rel="noopener">[3]</a>
+    is used for localization. Within the MoCap coverage area, wheelchair localization and
+    pedestrian tracking rely on marker-based OptiTrack data
+    <a class="cite" href="https://www.optitrack.com" target="_blank" rel="noopener">[4]</a>.
+      <ol class="refs">
+        <li>[2] Orbbec Inc.: Orbbec Gemini 336L Stereo Vision Camera.
+        <a href="https://www.orbbec.com/products/stereo-vision-camera/gemini-336l" target="_blank" rel="noopener">https://www.orbbec.com/products/stereo-vision-camera/gemini-336l</a>. Accessed: Nov. 8, 2026</li>
+        <li>[3] Livox Technology Company Limited: Livox Mid-360 LiDAR.
+        <a href="https://www.livoxtech.com/mid-360" target="_blank" rel="noopener">https://www.livoxtech.com/mid-360</a>. Accessed: Nov. 8, 2026</li>
+        <li>[4] NaturalPoint, Inc.: OptiTrack Motion Capture Systems.
+        <a href="https://www.optitrack.com" target="_blank" rel="noopener">https://www.optitrack.com</a>. Accessed: Nov. 12, 2026</li>
+      </ol>
+    </figcaption>
   </figure>
 
   <div class="figrow">
     <figure class="fig">
       <img src="Scene_Annotated.jpg" alt="The motion-capture cage, showing ceiling cameras, the wheelchair, a pedestrian and the static box obstacles.">
-      <figcaption>The experiment area inside the OptiTrack cage: ceiling cameras, the
-      wheelchair, a pedestrian acting as a dynamic obstacle, and the static boxes.</figcaption>
+      <figcaption>Hardware experimental setup in the OptiTrack MoCap area. The MoCap system
+      provides ground-truth position and orientation of both the wheelchair and the pedestrians
+      inside the cage. Pedestrians act as dynamic obstacles, while static obstacles of different
+      sizes are built by stacking foam cubes. The extended rectangles and waypoints are marked on
+      the floor with vinyl tape.</figcaption>
     </figure>
     <figure class="fig">
       <img src="OptiTrack_Markers_on_Head.jpg" alt="A pedestrian wearing a cap fitted with reflective OptiTrack markers.">
-      <figcaption>Pedestrians wear a cap carrying reflective markers, so the motion-capture
-      system tracks them to the same accuracy as the wheelchair.</figcaption>
+      <figcaption>Reflective markers are mounted on the wheelchair and on the beanies worn by
+      the participants.</figcaption>
     </figure>
   </div>
 
@@ -536,13 +581,13 @@
       <div class="mainwrap" id="mainwrap">
         <video class="main" id="v0" playsinline preload="metadata" muted></video>
       </div>
-      <span class="vlabel vlabel-main">Top view</span>
+      <span class="vlabel vlabel-main">Overhead View</span>
 
       <div class="loading" id="loading" hidden><div class="ring"></div></div>
 
       <div class="sidecol" id="sidecol">
         <div class="pip" id="pip">
-          <span class="vlabel vlabel-pip">Wheelchair FOV</span>
+          <span class="vlabel vlabel-pip">Wheelchair Field of View (FOV)</span>
           <div class="half" id="half1">
             <video id="v1" playsinline preload="metadata" muted></video>
           </div>
@@ -566,10 +611,10 @@
 
     <div class="legend">
       <span class="lg"><i class="sw-ell" style="--c:#1b3a8f"></i>wheelchair</span>
-      <span class="lg"><i class="sw-ped"></i>pedestrians</span>
+      <span class="lg"><i class="sw-ped"></i>pedestrian</span>
       <span class="lg"><i class="sw-line" style="--c:#1b3a8f"></i>path travelled</span>
       <span class="lg"><i class="sw-line" style="--c:#ffb3c6"></i>global path</span>
-      <span class="lg"><i class="sw-rect"></i>rectangle</span>
+      <span class="lg"><i class="sw-rect"></i>static obstacle</span>
       <span class="lg"><i class="sw-buf"></i>extended rectangle</span>
       <span class="lg"><i class="sw-star"></i>waypoint</span>
       <span class="lg"><i class="sw-dot" style="--c:#d92b2b"></i>start</span>
@@ -583,11 +628,11 @@
     </div>
 
     <div class="setup">
-      <p><b>Perpendicular Walk</b>: Two pedestrians pace back and forth, one along the x axis and one along the y axis.</p>
+      <p><b>Perpendicular Walk</b>: Two pedestrians walk back and forth along the x-axis while the other two walk back and forth along the y-axis.</p>
 
-      <p><b>Random Walk</b>: Two pedestrians move randomly while two more actively try to block the wheelchair.</p>
+      <p><b>Random Walk</b>: Two pedestrians move randomly, while the other two actively attempt to block the wheelchair&rsquo;s path near the waypoints and rectangle corners.</p>
 
-      <p><b>Global Path (PF only)</b>: No pedestrians and no local replanning, showing the baseline route.</p>
+      <p><b>Global Path (PF only)</b>: The wheelchair tracks the global path using only the PF method in the absence of dynamic obstacles.</p>
 
       <p><b>MoCap Localization</b>: Experiments take place inside the OptiTrack MoCap area, where the system tracks reflective markers to measure ground-truth poses of the wheelchair and pedestrians.</p>
 
@@ -687,9 +732,9 @@
   <h2 class="section-title">LiDAR Point Cloud</h2>
 
   <section id="pcSection">
-    <p class="pc-intro">The onboard Livox Mid-360 scans of the selected experiment, replayed in the
-    map frame with the wheelchair moving along its LIO-SAM odometry. Runs inside the motion-capture
-    cage have no LiDAR recording.</p>
+    <p class="pc-intro">The onboard Livox Mid-360 LiDAR scans from the selected experiment are
+    replayed in the map frame using the wheelchair position estimated by FAST-LIO2 SLAM. No LiDAR
+    scans were recorded during the experiments inside the MoCap area.</p>
 
     <div class="runbar pc-runbar">
       <label for="pcExp">Experiment</label>
@@ -856,6 +901,21 @@
         <button type="button" id="pcDefaults">Restore default settings</button>
       </div>
     </details>
+  </section>
+
+  <h2 class="section-title">Van-Ramp Scenario</h2>
+
+  <section class="prose">
+    <p>The Van-Ramp experiment represents a realistic accessibility scenario. Two vans are parked
+    side by side, forming a passage between them. The wheelchair exits one van, moves behind it,
+    and proceeds toward a ramp. As it travels through the passage, one or two pedestrians may enter
+    its path. The objective is to reach the ramp without colliding with the vans or pedestrians.
+    Each van is modeled as a rectangular static obstacle surrounded by an extended rectangle (the
+    &ldquo;extended van&rdquo;), while pedestrians are modeled as dynamic obstacles. This experiment
+    therefore represents a potential real-world application of the proposed planner. The global
+    path planner (GPP) operates online. At each step, the GPP connects the wheelchair&rsquo;s current
+    position to the goal with a straight line. If this line intersects a van, the planner directs
+    the wheelchair around the closest corner of the van&rsquo;s extended rectangle.</p>
   </section>
 
 </div>
