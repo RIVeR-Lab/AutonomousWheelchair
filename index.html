@@ -93,6 +93,11 @@
     text-align: justify; hyphens: auto;
   }
   .fig figcaption .refs li { text-align: left; }
+  .fig video {
+    display: block; width: 100%; height: auto; aspect-ratio: 4 / 3;
+    border: 1px solid var(--line); border-radius: 6px; background: #000;
+  }
+  .vidtitle { margin: 0 0 0.4rem; font-size: 0.95rem; font-weight: 600; }
   .figrow {
     display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr);
     gap: 1.2rem; margin-bottom: 0.4rem;
@@ -923,6 +928,23 @@
     position to the goal with a straight line. If this line intersects a van, the planner directs
     the wheelchair around the closest corner of the van&rsquo;s extended rectangle.</p>
   </section>
+
+  <div class="figrow">
+    <figure class="fig">
+      <p class="vidtitle">LiDAR Localization PF-RRT Van-Ramp Experiment</p>
+      <video controls muted playsinline preload="none" poster="van-ramp/pf-rrt-poster.jpg"
+             aria-label="Overhead video of the PF-RRT Van-Ramp experiment">
+        <source src="van-ramp/pf-rrt.mp4" type="video/mp4">
+      </video>
+    </figure>
+    <figure class="fig">
+      <p class="vidtitle">LiDAR Localization PF-A* Van-Ramp Experiment</p>
+      <video controls muted playsinline preload="none" poster="van-ramp/pf-astar-poster.jpg"
+             aria-label="Overhead video of the PF-A* Van-Ramp experiment">
+        <source src="van-ramp/pf-astar.mp4" type="video/mp4">
+      </video>
+    </figure>
+  </div>
 
 </div>
 
