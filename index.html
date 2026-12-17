@@ -103,6 +103,7 @@
     gap: 1.2rem; margin-bottom: 0.4rem;
   }
   @media (max-width: 760px) { .figrow { grid-template-columns: 1fr; } }
+  .fig-narrow { max-width: 560px; margin-left: auto; margin-right: auto; }
 
   .section-title {
     margin: 0 0 0.9rem;
@@ -930,10 +931,15 @@
   </section>
 
   <figure class="fig">
-    <a href="van-ramp/VanRamp_Figure.jpg" target="_blank" rel="noopener"><img src="van-ramp/VanRamp_Figure.jpg" alt="Two overhead views of the Van-Ramp test area. Left: the initial global path in pink from Start, around the van footprint, to the Goal on the ramp. Right: the PF-A* wheelchair trajectory in blue from Start to the Goal on the ramp."></a>
-    <figcaption>Left: Initial global path (pink). Right: Overhead view of the hardware experiment,
-    showing the PF-A* wheelchair trajectory (blue) as the wheelchair maneuvers around a
-    pedestrian standing on the global path. The van footprints are marked on the floor.</figcaption>
+    <a href="van-ramp/VanRamp_Trajectories.jpg" target="_blank" rel="noopener"><img src="van-ramp/VanRamp_Trajectories.jpg" alt="Two overhead views of the Van-Ramp test area, each showing a wheelchair trajectory in blue from Start, around the van footprint, to the Goal on the ramp. Left: PF-RRT. Right: PF-A*."></a>
+    <figcaption>Overhead view of the hardware experiments, showing the wheelchair trajectories
+    (blue) for PF-RRT (left) and PF-A* (right). The van footprints are marked on the floor.</figcaption>
+  </figure>
+
+  <figure class="fig fig-narrow">
+    <a href="van-ramp/VanRamp_GlobalPath.jpg" target="_blank" rel="noopener"><img src="van-ramp/VanRamp_GlobalPath.jpg" alt="Overhead view of the Van-Ramp test area with the initial global path in pink from Start, around the van footprint, to the Goal on the ramp."></a>
+    <figcaption>Initial global path (pink) from Start, around the van footprint, to the Goal on
+    the ramp.</figcaption>
   </figure>
 
   <div class="figrow">
